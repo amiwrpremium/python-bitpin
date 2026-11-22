@@ -9,7 +9,7 @@ This module contains all the exceptions that are raised by the bitpin package.
 
 import json
 
-from . import types as t
+from . import response_types as t
 
 
 class APIException(Exception):
@@ -38,7 +38,7 @@ class APIException(Exception):
         try:
             json_res = json.loads(text)
         except ValueError:
-            self.message = f"Invalid JSON error message from Bitpin: {response.text}"
+            self.message = f"Invalid JSON error message from Bitpin: {text[:200]}"
             self.result = None
         else:
             self.message = json_res.get("detail", "Unknown error")
